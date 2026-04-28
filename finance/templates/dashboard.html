@@ -1,0 +1,15 @@
+<div class="dashboard-grid">
+      <div class="card">Income: ${{ total_income }}</div>
+      <div class="card">Expenses: ${{ total_expenses }}</div>
+      <div class="card">Net: ${{ net_balance }}</div>
+
+      <table>
+            {% for tx in recent_transactions %}
+            <tr>
+                  <td>{{ tx.title }}</td>
+                  <td>{{ tx.amount }}</td>
+                  <td><a href="{% url 'delete' tx.id %}">Delete</a></td>
+            </tr>
+            {% endfor %}
+      </table>
+</div>
